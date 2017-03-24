@@ -1,6 +1,6 @@
 
   /StoreLift/ is a mobile application; it leverages the power of
-  mobile devices to facilitate managing e-commerce sites, particularly
+  mobile devices to facilitate managing e-commerce sites, currently limited to 
   those powered by /nopcommerce/. In this sense, it lifts the level of
   managing e-commerce sites, such that we may benefit from the
   computing and storing capabilities of mobile devices and the
