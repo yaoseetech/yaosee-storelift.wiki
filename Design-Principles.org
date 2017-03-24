@@ -44,7 +44,7 @@ the following strategies:
   - Hot rebooting
 
 Lazily loading modules allows to reserve computing and memory
-resources only for those modules in need. For example, StoreLife only
+resources only for those modules in need. For example, StoreLift only
 loads the modules for nopcommerce 3.7 if the connected server is 3.7.
 In order to support different server technologies and different
 versions of web services, we abstract our services and providers such
