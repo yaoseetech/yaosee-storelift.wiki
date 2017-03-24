@@ -81,4 +81,10 @@ safe to use his own implementations on backend service extensions.
 
 We will discuss more about this topic later. 
 
+** Reactive programming (data-driven design)
+
+Reactive programming focuses on data and data flow drives program
+behavior. As one important design guideline, reactive programming
+empowers StoreLift with the ease of managing data changes, such as
+editing products and propagating resulting changes.
 
