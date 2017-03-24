@@ -1,0 +1,95 @@
+* Introduction
+  /StoreLift/ is a mobile application; it leverages the power of
+  mobile devices to facilitate managing e-commerce sites, particularly
+  those powered by /nopcommerce/. In this sense, it lifts the level of
+  managing e-commerce sites, such that we may benefit from the
+  computing and storing capabilities of mobile devices and the
+  accessories of mobile devices. In this article, we describe the
+  capabilities and potentials of StoreLift, and help you benefit from
+  it, and play with it. 
+
+
+* Design principles
+
+  /StoreLift/ was born with some important principles as below:
+  - Zero penalty
+  - Scalability and extensibility
+  - Multi-tier service support
+  - Configurable service endpoints
+
+** Zero penalty
+
+Penalty usually comes as the result of connecting a third-party
+application to a web server. E.g., such penalty can be the efforts we
+have to spend and/or the compromise we have to make, for
+coordinating a third-party application with our web server.
+
+StoreLift, however, does not require any effort and/or compromise on
+our server side. We can start to use it right out of box, without any
+change on our web server. The security of our web server remains the
+same; the anti-forgery key for Ajax requests still applies.
+
+As we demand more and more from StoreLift, we are required to extend
+our web server to make additional service available to StoreLift. Such
+demands include but not limited to:
+  - Creating and deleting a product
+  - Managing warehouses
+  - Updating orders
+  - Searching for same or similar products from such third-party
+    e-commerce web site as Amazon, for the purpose of updating the
+    products on our web site.
+  - Uploading the products of our web site directly to a third-party
+    e-commerce web site, say /Tophatter/
+
+We do not describe the above demands in detail. If you have such kinds
+of demands, please contact us.
+
+** Scalability and extensibility
+
+StoreLift is designed to be independent of server technologies, though
+its current version 2.x only works with nopcommerce. Therefore, it
+must be very scalable and extendable. To reach this goal, we utilize
+the following strategies:
+  - Lazily loading modules 
+  - High-level abstraction of service factories and providers
+  - Hot rebooting
+
+Lazily loading modules allows to reserve computing and memory
+resources only for those modules in need. For example, StoreLife only
+loads the modules for nopcommerce 3.7 if the connected server is 3.7.
+In order to support different server technologies and different
+versions of web services, we abstract our services and providers such
+that they are dynamically resolved. Third, hot rebooting allows
+StoreLift to fit the server settings. 
+
+
+** Multi-tier service support
+
+StoreLift sends data back and forth to a web server safely. From the
+perspective of StoreLift, the services which a web server provides
+fall into three groups:
+  - Built-in services 
+  - Extended Ajax-based services
+  - Web APIs
+
+Built-in services are built with the backend of the web server;
+Extended Ajax-based services extends the abilities of the web server
+to some extent; Web APIs potentially make the web server available to
+third-party developers. Later we describe the three groups of services
+in detail.
+
+
+** Configurable service endpoints
+
+The full potential of StoreLift is decided by the abilities of the web
+server it is connecting. These abilities are defined the services the
+web server provides. Each service is usually accessible via a
+endpoint. Such an endpoint is identified by a URL. StoreLift does not
+fix the set of the endpoints. Instead, it may work with the set of
+endpoints which a web server specifies somehow, as long as the set of
+endpoints conform to the interface defined in . So, a user may feel
+safe to use his own implementations on backend service extensions.
+
+We will discuss more about this topic later. 
+
+
